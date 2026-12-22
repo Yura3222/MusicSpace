@@ -8,6 +8,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { FC, useState } from "react";
 import "../../styles/createAlbum.css";
+import $host from "@/app/api/axios";
 
 const Page: FC = () => {
   const name = useInput("");
@@ -34,9 +35,10 @@ const Page: FC = () => {
     setError("");
 
     try {
-      await axios.post("http://localhost:5000/album", {
-        name: name.value,
-        description: description.value,
+      await $host.post("/album", {
+  name: name.value,
+  description: description.value,
+
       });
 
       router.push("/albums");

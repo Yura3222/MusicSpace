@@ -11,6 +11,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import "../app/styles/TrackPage.css";
+import $host from "@/app/api/axios";
 
 type Props = {
   id: string;
@@ -34,11 +35,12 @@ export const TrackPage = ({ id }: Props) => {
     if (!track) return;
 
     try {
-      await axios.post("http://localhost:5000/tracks/comment", {
-        username: username.value,
-        text: text.value,
-        trackId: track._id,
-      });
+  await $host.post("/tracks/comment", {
+    username: username.value,
+    text: text.value,
+    trackId: track._id,
+  });
+
 
       await fetchTracks();
     } catch (error) {
@@ -62,10 +64,10 @@ export const TrackPage = ({ id }: Props) => {
         <div className="track-header">
 
           <img
-            className="track-cover"
-            src={'http://localhost:5000/' + track?.picture}
-            alt={track?.name || "Track cover"}
-          />
+  className="track-cover"
+  src={`${process.env.NEXT_PUBLIC_API_URL}/${track?.picture}`}
+  alt={track?.name || "Track cover"}
+/>
 
           <div className="track-info">
 

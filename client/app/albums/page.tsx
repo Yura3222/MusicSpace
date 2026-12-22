@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { FC, useEffect, useState } from "react";
 import DeleteIcon from "@mui/icons-material/Delete";
 import "../styles/albums.css";
+import $host from "@/app/api/axios";
 
 export interface Album {
   description: string;
@@ -33,20 +34,18 @@ const AlbumPage: FC = () => {
   }, []);
 
   const deleteAlbum = async (albumId: string) => {
-    try {
-      await fetch(`http://localhost:5000/album/${albumId}`, {
-        method: "DELETE",
-      });
+  try {
+    await $host.delete(`/album/${albumId}`);
 
-      if (query.trim()) {
-        searchAlbums(query);
-      } else {
-        fetchAlbums();
-      }
-    } catch (error) {
-      console.log(error);
+    if (query.trim()) {
+      searchAlbums(query);
+    } else {
+      fetchAlbums();
     }
-  };
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   const search = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);

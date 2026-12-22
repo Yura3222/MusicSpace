@@ -10,6 +10,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import "../../styles/createTrack.css"
+import $host from "@/app/api/axios";
 
 export default function Create() {
   const router = useRouter();
@@ -37,10 +38,10 @@ export default function Create() {
         formData.append("audio", audio);
       }
 
-      axios
-        .post("http://localhost:5000/tracks", formData)
-        .then(() => router.push("/tracks"))
-        .catch((e) => console.log(e));
+      $host
+  .post("/tracks", formData)
+  .then(() => router.push("/tracks"))
+  .catch((e) => console.log(e));
     }
   };
 

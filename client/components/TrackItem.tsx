@@ -9,6 +9,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import axios from "axios";
 import { audio, playAudio } from "@/app/utils/audio";
 import "../app/styles/TrackItem.css";
+import $host from "@/app/api/axios";
 
 interface TrackItemProps {
   track: ITrack;
@@ -39,73 +40,95 @@ const handleClose = () => {
   setAnchorEl(null);
 };
 
-const addTrackToAlbum = async (albumId: string, event: React.MouseEvent<HTMLElement>) => {
-  event.stopPropagation()
+const addTrackToAlbum = async (
+  albumId: string,
+  event: React.MouseEvent<HTMLElement>
+) => {
+  event.stopPropagation();
+
   try {
-   await axios.post("http://localhost:5000/album/add", {
-  trackId: track._id,
-  albumId: albumId,
-});
+    await $host.post("/album/add", {
+      trackId: track._id,
+      albumId,
+    });
+
+    fetchAlbums();
   } catch (e) {
-    console.log(e)
+    console.log(e);
   }
-  fetchAlbums()
 };
+
 const deleteTrackFromAlbum = async (
   trackId: string,
   albumId: string,
   event: React.MouseEvent<HTMLElement>
 ) => {
-  event.stopPropagation()
-  await axios.delete("http://localhost:5000/album/deleteTrack", {
-    data: {
-      trackId,
-      albumId,
-    },
-  });
-  fetchTracks()
+  event.stopPropagation();
+
+  try {
+    await $host.delete("/album/deleteTrack", {
+      data: {
+        trackId,
+        albumId,
+      },
+    });
+
+    fetchTracks();
+  } catch (e) {
+    console.log(e);
+  }
 };
+
 const Increase = async (albumId: string) => {
-   await axios.post("http://localhost:5000/album/increase", {
-      albumId: albumId
-   })
-   fetchAlbums()
-}
+  try {
+    await $host.post("/album/increase", {
+      albumId,
+    });
+
+    fetchAlbums();
+  } catch (e) {
+    console.log(e);
+  }
+};
+
 const Dicrease = async (albumId: string) => {
-   try {
-    await axios.post("http://localhost:5000/album/dicrease", {
-      albumId: albumId
-   })
-   } catch (error) {
-    console.log(error)
-   }
-   
-   fetchAlbums()
-}
+  try {
+    await $host.post("/album/dicrease", {
+      albumId,
+    });
+
+    fetchAlbums();
+  } catch (e) {
+    console.log(e);
+  }
+};
   const router = useRouter();
   const { playTrack, setActiveTrack, fetchTracks } = useActions();
   const { pause, active } = useTypedSelector((state) => state.player);
 
   const deleteTrack = async () => {
-    try {
-      await axios.delete(`http://localhost:5000/tracks/${track._id}`);
-      if(query)
-  if(query.trim()) {
-    searchTracks(query)
-  }
-  fetchTracks()
-    } catch (error) {
-      console.log(error);
+  try {
+    await $host.delete(`/tracks/${track._id}`);
+
+    if (query?.trim()) {
+      searchTracks(query);
+    } else {
+      fetchTracks();
     }
-  };
-  const listenAdd = async () => {
-     try {
-      await axios.post(`http://localhost:5000/tracks/listen/${track._id}`)
-     } catch (e) {
-      console.log(e)  
-     }
-     fetchTracks()
+  } catch (error) {
+    console.log(error);
   }
+};
+
+const listenAdd = async () => {
+  try {
+    await $host.post(`/tracks/listen/${track._id}`);
+  } catch (e) {
+    console.log(e);
+  }
+
+  fetchTracks();
+};
 
 const play = async (e: React.MouseEvent) => {
   e.stopPropagation();
@@ -154,12 +177,12 @@ return (
     </IconButton>
 
     <img
-      className="track-picture"
-      width={70}
-      height={70}
-      src={"http://localhost:5000/" + track.picture}
-      alt={track.name}
-    />
+  className="track-picture"
+  width={70}
+  height={70}
+  src={`${process.env.NEXT_PUBLIC_API_URL}/${track.picture}`}
+  alt={track.name}
+/>
 
     <Grid className="track-info">
       <div className="track-name">{track.name}</div>
