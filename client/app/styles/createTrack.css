@@ -127,3 +127,60 @@
     font-size: 10px;
   }
 }
+/* TextField */
+
+.track-form .MuiTextField-root {
+  width: 100%;
+}
+
+/* Поле введення */
+
+.track-form .MuiOutlinedInput-root {
+  color: #fff !important;
+  background: rgba(35, 32, 48, 0.8);
+  border-radius: 10px !important;
+}
+
+/* Рамка */
+
+.track-form .MuiOutlinedInput-notchedOutline {
+  border-color: #57447e !important;
+}
+
+/* Hover */
+
+.track-form .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #9b7afa !important;
+}
+
+/* Focus */
+
+.track-form .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #a78bfa !important;
+  border-width: 2px !important;
+}
+
+/* Label */
+
+.track-form .MuiInputLabel-root {
+  color: #aaa !important;
+}
+
+/* Label focus */
+
+.track-form .MuiInputLabel-root.Mui-focused {
+  color: #a78bfa !important;
+}
+
+/* Placeholder */
+
+.track-form .MuiInputBase-input::placeholder {
+  color: #888;
+  opacity: 1;
+}
+
+/* Multiline */
+
+.track-form .MuiInputBase-inputMultiline {
+  color: #fff !important;
+}
