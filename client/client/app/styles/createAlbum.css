@@ -1,0 +1,130 @@
+
+.create-album-page {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  box-sizing: border-box;
+}
+
+/* Main card */
+
+.create-album-card {
+  width: 100%;
+  max-width: 550px;
+  padding: 35px;
+
+  background: rgba(25, 24, 35, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 16px;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.create-album-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.create-album-label {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.create-album-header h1 {
+  color: #f5f5f5;
+  font-size: 32px;
+  margin: 15px 0 10px;
+}
+
+.create-album-header p {
+  color: #999;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Form */
+
+.create-album-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.album-field {
+  width: 100%;
+}
+
+.album-field .MuiInputLabel-root {
+  color: #999;
+}
+
+.album-field .MuiOutlinedInput-root {
+  color: white;
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 10px;
+}
+
+.album-field .MuiOutlinedInput-notchedOutline {
+  border-color: #454052;
+}
+
+.album-field .MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+  border-color: #9b7afa;
+}
+
+.album-field .MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+  border-color: #9b7afa;
+}
+
+.album-field .MuiInputLabel-root.Mui-focused {
+  color: #a78bfa;
+}
+
+.album-field input::placeholder,
+.album-field textarea::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+/* Create button */
+
+.create-album-submit {
+  height: 45px;
+  background: #805ad5 !important;
+  color: white !important;
+
+  border-radius: 10px !important;
+  text-transform: none !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+
+  transition: 0.2s !important;
+}
+
+.create-album-submit:hover {
+  background: #9b7afa !important;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .create-album-card {
+    padding: 25px 18px;
+  }
+
+  .create-album-header h1 {
+    font-size: 27px;
+  }
+}

@@ -1,0 +1,14 @@
+import { Module } from "@nestjs/common";
+import { TrackController } from "./track.controller.js";
+import { TrackService } from "./track.service.js";
+import { FileService } from "../file/file.service.js";
+
+
+@Module({
+  controllers: [TrackController],
+  providers: [TrackService, FileService]
+})
+
+export class TrackModule{
+
+}

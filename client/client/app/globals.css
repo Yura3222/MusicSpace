@@ -1,0 +1,64 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-geist-sans), sans-serif;
+  background: #101014;
+  color: #f5f3ff;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.music-input .MuiOutlinedInput-root {
+  background: #1c1a25;
+  border-radius: 8px;
+  color: #f5f3ff;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+
+.music-input .MuiOutlinedInput-notchedOutline {
+  border: 1px solid #353044 !important;
+}
+
+
+.music-input .MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+  border-color: #625078 !important;
+}
+
+
+.music-input .MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+  border: 1px solid #a78bfa !important;
+}
+
+.music-input .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+
+.music-input .MuiInputBase-input {
+  color: #f5f3ff;
+}
+
+.music-input .MuiInputBase-input::placeholder {
+  color: #777185;
+  opacity: 1;
+}
