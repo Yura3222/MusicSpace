@@ -1,13 +1,11 @@
 
 'use client'
 
-import { Album } from "@/app/albums/page";
 import { useActions } from "@/hooks/useActions";
 import { useInput } from "@/hooks/useInput";
 import { useTypedSelector } from "@/hooks/useTypedSelector";
 import MainLayout from "@/layouts/MainLayout";
 import { Button, Grid, TextField } from "@mui/material";
-import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import "../app/styles/TrackPage.css";
@@ -20,7 +18,7 @@ type Props = {
 export const TrackPage = ({ id }: Props) => {
   const router = useRouter();
   const { tracks, error } = useTypedSelector((state) => state.track);
-  const track = tracks.find((t) => t._id === id);
+  const track = tracks.find((t) => String(t.id) === String(id));
 
   const { fetchTracks } = useActions();
 
@@ -38,7 +36,7 @@ export const TrackPage = ({ id }: Props) => {
   await $host.post("/tracks/comment", {
     username: username.value,
     text: text.value,
-    trackId: track._id,
+    trackId: track.id,
   });
 
 
@@ -141,7 +139,7 @@ export const TrackPage = ({ id }: Props) => {
             )}
 
             {track?.comments?.map((comment) => (
-              <div className="comment-card" key={comment._id}>
+              <div className="comment-card" key={comment.id}>
 
                 <div className="comment-avatar">
                   {comment.username?.charAt(0).toUpperCase()}

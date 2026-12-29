@@ -27,8 +27,8 @@ create(@Body() dto: AlbumDTO) {
       return this.AlbumService.getOne(id)
     }
     @Delete('/deleteTrack')
-    deleteTrack(@Body() body: { trackId: string; albumId: string }) {
-        return this.AlbumService.deleteTrack(body.trackId, body.albumId)
+    deleteTrack(@Body() body: { trackId: string }) {
+        return this.AlbumService.deleteTrack(body.trackId)
     }
      @Post('/increase')
     IncreaseCount(@Body() body: { albumId: string }) {

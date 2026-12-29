@@ -15,37 +15,40 @@ const Page: FC = () => {
   const description = useInput("");
   const [error, setError] = useState<string>("");
   const router = useRouter();
+  const [Loading, setLoading] = useState<boolean>(false)
 
   const createAlbumHandler = async () => {
-    if (!name.value.trim() && !description.value.trim()) {
-      setError("2error");
-      return;
-    }
+  if (!name.value.trim() && !description.value.trim()) {
+    setError("2error");
+    return;
+  }
 
-    if (!name.value.trim()) {
-      setError("name");
-      return;
-    }
+  if (!name.value.trim()) {
+    setError("name");
+    return;
+  }
 
-    if (!description.value.trim()) {
-      setError("description");
-      return;
-    }
+  if (!description.value.trim()) {
+    setError("description");
+    return;
+  }
 
-    setError("");
+  setError("");
+  setLoading(true);
 
-    try {
-      await $host.post("/album", {
-  name: name.value,
-  description: description.value,
+  try {
+    await $host.post("/album", {
+      name: name.value,
+      description: description.value,
+    });
 
-      });
-
-      router.push("/albums");
-    } catch (e) {
-      console.log(e);
-    }
-  };
+    router.push("/albums");
+  } catch (e) {
+    console.log(e);
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <MainLayout>
@@ -106,7 +109,7 @@ const Page: FC = () => {
               onClick={createAlbumHandler}
               className="create-album-submit"
             >
-              Create Album
+              {Loading ? 'Loading...' : 'Create Album'}
             </Button>
 
           </div>

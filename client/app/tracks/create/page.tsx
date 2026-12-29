@@ -18,12 +18,13 @@ export default function Create() {
   const [activeStep, setActiveStep] = useState(0);
   const [picture, setPicture] = useState(null);
   const [audio, setAudio] = useState(null);
+  const [Loading, setLoading] = useState<boolean>(false)
 
   const name = useInput("");
   const artist = useInput("");
   const text = useInput("");
 
-  const next = () => {
+  const next = async () => {
     if (activeStep !== 2) {
       setActiveStep((prev) => prev + 1);
     } else {
@@ -38,10 +39,15 @@ export default function Create() {
         formData.append("audio", audio);
       }
 
-      $host
-  .post("/tracks", formData)
-  .then(() => router.push("/tracks"))
-  .catch((e) => console.log(e));
+      setLoading(true)
+       try {
+    await $host.post("/tracks", formData);
+    router.push("/tracks");
+  } catch (e) {
+    console.log(e);
+  } finally {
+    setLoading(false);
+  }
     }
   };
 
@@ -104,9 +110,17 @@ export default function Create() {
     Back
   </Button>
 
-  <Button onClick={next} className="navigation-button next-button">
-    {activeStep === 2 ? "Create Track" : "Next"}
-  </Button>
+  <Button
+  onClick={next}
+  disabled={Loading}
+  className="navigation-button next-button"
+>
+  {Loading
+    ? "Creating..."
+    : activeStep === 2
+      ? "Create Track"
+      : "Next"}
+</Button>
 </Box>
 
       </div>

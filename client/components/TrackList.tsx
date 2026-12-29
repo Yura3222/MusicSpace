@@ -36,7 +36,7 @@ const [query, setQuery] = useState<string>('')
             <Box sx={{padding: '2px'}}>
                 {tracks.map(track =>
                     <TrackItem
-                        key={track._id}
+                        key={track.id}
                         track={track}
                         query={query}
                     />

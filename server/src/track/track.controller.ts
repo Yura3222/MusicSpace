@@ -2,8 +2,6 @@ import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Query,
 import { TrackService } from "./track.service.js";
 import { CreateTrackDto } from "./dto/create-task.dto.js";
 import { ObjectId, Types } from "mongoose";
-import { Express } from 'express';
-import { Multer } from 'multer';
 import { CreateCommentDto } from "./dto/create-comment.dto.js";
 import { FileFieldsInterceptor } from "@nestjs/platform-express";
 
@@ -26,7 +24,6 @@ create(
     },
     @Body() dto: CreateTrackDto
 ) {
-    console.log(files);
     const {picture, audio} = files
     if (!picture || !audio) {
     throw new BadRequestException('Picture and audio are required');
@@ -34,10 +31,8 @@ create(
     return this.trackService.create(dto, picture[0], audio[0]);
 }
     @Get()
-    getAll(@Query('count') count: number,
-           @Query('offset') offset: number
-) {
-        return this.trackService.getAll(count, offset)
+    getAll() {
+        return this.trackService.getAll()
     }
 
     @Get('/search')

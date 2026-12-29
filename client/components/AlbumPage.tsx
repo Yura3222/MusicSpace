@@ -17,14 +17,17 @@ type Props = {
 const AlbumPage = ({ id }: Props) => {
   const { fetchAlbums } = useActions();
   const { albums, error } = useTypedSelector((state) => state.album);
+  const router = useRouter();
 
   useEffect(() => {
     fetchAlbums();
   }, []);
 
-  const album = albums.find((a) => a._id === id);
-  const router = useRouter();
+  const album = albums.find((a) => String(a.id) === String(id));
 
+  if (!album) {
+    return <div>Завантаження альбому...</div>;
+  }
   return (
     <MainLayout>
       <div className="album-page">
@@ -58,7 +61,7 @@ const AlbumPage = ({ id }: Props) => {
             <p>{album?.description}</p>
 
             <span className="album-track-count">
-              ♫ {album?.trackCounts || 0} tracks
+              ♫ {album?.trackscounts || 0} tracks
             </span>
           </div>
 
@@ -93,7 +96,7 @@ const AlbumPage = ({ id }: Props) => {
           <div className="album-tracks-list">
             {album?.tracks.map((track) => (
               <TrackItem
-                key={track._id}
+                key={track.id}
                 track={track}
               />
             ))}

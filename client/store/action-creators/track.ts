@@ -1,6 +1,5 @@
 import { TrackAction, TrackActionTypes } from "@/types/track";
 import { Dispatch } from "@reduxjs/toolkit";
-import axios from "axios";
 import $host from "@/app/api/axios";
 
 export const fetchTracks = () => {

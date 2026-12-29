@@ -1,77 +1,68 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { InjectModel } from "@nestjs/mongoose";
-import { Track, TrackDocument } from "./schemas/track.schemas.js";
-import { Model } from "mongoose";
 import { Types } from "mongoose";
-import { Comment, CommentDocument } from "./schemas/comment.schema.js";
 import { CreateTrackDto } from "./dto/create-task.dto.js";
 import { CreateCommentDto } from "./dto/create-comment.dto.js";
 import { FileService, FileType } from "../file/file.service.js";
+import db from '../db.js';
+import { ITrack } from "../types/track.js";
+ 
 
 
 @Injectable()
 export class TrackService{
-    constructor(@InjectModel(Track.name) private trackModel: Model<TrackDocument>,
-                @InjectModel(Comment.name) private commentModel: Model<CommentDocument>,
-                private fileService: FileService
-) {
+    constructor(private fileService: FileService) {
 
     }
      
-    async create(dto: CreateTrackDto, picture: Express.Multer.File, audio: Express.Multer.File): Promise<Track> {
+    async create(dto: CreateTrackDto, picture: Express.Multer.File, audio: Express.Multer.File): Promise<ITrack> {
+        const {name, artist, text} = dto
         const audioPath = this.fileService.createFile(FileType.AUDIO, audio)
         const picturePath = this.fileService.createFile(FileType.IMAGE, picture)
-        const track = await this.trackModel.create({...dto, listens: 0, audio: audioPath, picture: picturePath })
-        return track
+        const track = await db.query('INSERT INTO tracks (name, artist, text, picture, audio) VALUES ($1, $2, $3, $4, $5) RETURNING *', [name, artist, text, picturePath, audioPath])
+        return track.rows[0]
 
     }
-    async getAll(count = 10, offset = 0): Promise<Track[]>  {
-        const tracks = await this.trackModel.find().populate('comments').skip(Number(offset)).limit(Number(count))
-        return tracks
-    }
-    async getOne(id: Types.ObjectId): Promise<Track> {
-    const track = await this.trackModel.findById(id).populate('comments');
+async getAll(): Promise<ITrack[]> {
+    const tracks = await db.query("SELECT tracks.*, COALESCE(JSON_AGG(JSON_BUILD_OBJECT('id', comments.id, 'text', comments.text, 'username', comments.username)) FILTER (WHERE comments.id IS NOT NULL), '[]') AS comments FROM tracks LEFT JOIN comments ON tracks.id = comments.track_id GROUP BY tracks.id");
+    return tracks.rows;
+}
+    async getOne(id: Types.ObjectId): Promise<ITrack> {
+    const track = await db.query("SELECT tracks.*, COALESCE(JSON_AGG(JSON_BUILD_OBJECT('id', comments.id, 'text', comments.text, 'username', comments.username)) FILTER (WHERE comments.id IS NOT NULL), '[]') AS comments FROM tracks LEFT JOIN comments ON tracks.id = comments.track_id WHERE tracks.id = $1 GROUP BY tracks.id;", [id])
 
-    if (!track) {
-        throw new NotFoundException("Track not found");
-    }
+    if (track.rows.length === 0) {
+    throw new NotFoundException("Track not found");
+}
 
-    return track;
+    return track.rows[0];
 }
     async delete(id: Types.ObjectId): Promise<Types.ObjectId> {
-    const track = await this.trackModel.findByIdAndDelete(id);
+    await db.query('update comments set track_id = null where track_id = $1', [id])
 
-    if (!track) {
-        throw new NotFoundException("Track not found");
-    }
+    const track = await db.query('delete from tracks where id = $1 RETURNING *', [id])
 
-    return track._id;
+    if (track.rows.length === 0) {
+    throw new NotFoundException("Track not found");
+}
+    return track.rows[0];
 }
 
     async addComment(dto: CreateCommentDto): Promise<Comment> {
-    const track = await this.trackModel.findById(dto.trackId);
-    if (!track) {
-        throw new NotFoundException("Track not found");
-    }
-    const comment = await this.commentModel.create({ ...dto });
-    track.comments.push(comment._id);
-    await track.save();
-    return comment;
+        const comment = await db.query('INSERT INTO comments (username, text, track_id) VALUES($1, $2, $3) RETURNING *', [dto.username, dto.text, dto.trackId]);
+    return comment.rows[0];
+    
 }
 
     async listen(id: Types.ObjectId) {
-        const track = await this.trackModel.findById(id)
-        if (!track) {
-        throw new NotFoundException("Track not found");
-    }
-        track.listens += 1
-        track.save()
+        const track = await db.query('UPDATE tracks SET listens = listens + 1 WHERE id = $1 RETURNING *',
+    [id])
     }
     
-    async search(query: string): Promise<Track[]> {
-         const tracks = await this.trackModel.find({
-            name: {$regex: new RegExp(query, 'i')}
-         })
-         return tracks
-    }
+    async search(query: string): Promise<ITrack[]> {
+    const tracks = await db.query(
+        'SELECT * FROM tracks WHERE name ILIKE $1 ',
+        [`%${query}%`]
+    );
+
+    return tracks.rows;
+}
 }

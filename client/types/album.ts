@@ -4,7 +4,7 @@ import { ITrack } from "./track"
 export interface AlbumType {
     id: string,
     name: string, 
-    trackCounts: number,
+    trackscounts: number,
     description: string,
     tracks: ITrack[]
 }

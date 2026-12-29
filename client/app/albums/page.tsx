@@ -113,8 +113,8 @@ const AlbumPage: FC = () => {
             {albums.map((album) => (
               <Card
                 className="album-card"
-                key={album._id}
-                onClick={() => router.push(`/albums/${album._id}`)}
+                key={album.id}
+                onClick={() => router.push(`/albums/${album.id}`)}
               >
                 <div className="album-icon">
                   ♪
@@ -126,7 +126,7 @@ const AlbumPage: FC = () => {
                   <p>{album.description}</p>
 
                   <span>
-                    {album.trackCounts} tracks
+                    {album.trackscounts} tracks
                   </span>
                 </div>
 
@@ -134,7 +134,7 @@ const AlbumPage: FC = () => {
                   className="delete-album-button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    deleteAlbum(album._id);
+                    deleteAlbum(album.id);
                   }}
                 >
                   <DeleteIcon />

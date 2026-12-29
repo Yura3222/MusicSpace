@@ -16,12 +16,10 @@ const Player: FC = () => {
 
   const { pauseTrack, playTrack, setVolume, setCurrentTime, setDuration } =
     useActions();
-
   useEffect(() => {
     const onTime = () => {
       setCurrentTime(audio.currentTime);
     };
-
     const onPlay = () => playTrack();
     const onPause = () => pauseTrack();
 
@@ -88,8 +86,18 @@ const Player: FC = () => {
       >
         {!pause ? <Pause /> : <PlayArrow />}
       </IconButton>
-
+      {active?.picture &&  
+      <img
+        className="track-picture1"
+        width={70}
+        height={70}
+        src={`${process.env.NEXT_PUBLIC_API_URL}/${active?.picture}`}
+        alt={active?.name}
+      />
+      }
+      
       <Grid className="player-track-info">
+         
         <div className="player-track-name">
           {active?.name || "Трек не вибрано"}
         </div>

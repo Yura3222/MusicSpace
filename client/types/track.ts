@@ -1,11 +1,11 @@
 export interface IComment {
-  _id: string;
+  id: string;
   username: string;
   text: string
 }
 
 export interface ITrack {
-  _id: string;
+  id: string;
   name: string;
   artist: string;
   text: string;

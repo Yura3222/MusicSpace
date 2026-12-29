@@ -232,7 +232,7 @@ export default function Navbar() {
               letterSpacing: 1,
             }}
           >
-            MUSICSPACE © 2026
+            Developed by Yurii Zhukevych
           </Typography>
         </Box>
       </Drawer>
